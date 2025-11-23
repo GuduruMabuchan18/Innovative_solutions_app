@@ -5,40 +5,142 @@
     <meta charset="UTF-8">
     <title>Innovative Technology Solutions</title>
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-image: url("{{ url_for('static', filename='images/background.jpeg') }}");
+            background-size: cover;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            background-position: center;
+            color: white;
+        }
+
+        h1 {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .section-container {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px;
+            flex-wrap: wrap;
+        }
+
+        .section {
+            text-align: center;
+            cursor: pointer;
+            width: 200px;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px;
+        }
+
+        .section img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        /* Popup styles */
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .popup-content {
+            background: white;
+            color: black;
+            padding: 20px;
+            border-radius: 10px;
+            width: 300px;
+            text-align: center;
+        }
+
+        .close-btn {
+            float: right;
+            cursor: pointer;
+            font-size: 18px;
+        }
+    </style>
 </head>
 
 <body>
 
     <h1>Innovative Technology Solutions for Tertiary Sectors</h1>
 
-    <div class="card-container">
+    <div class="section-container">
 
-        <div class="card">
+        <div class="section" onclick="openProject('health')">
             <img src="{{ url_for('static', filename='images/hospital.jpg') }}">
-            <h3>Healthcare Solutions</h3>
-            <p>Advanced digital tools improving patient care and hospital management.</p>
+            <h3>Healthcare</h3>
         </div>
 
-        <div class="card">
+        <div class="section" onclick="openProject('finance')">
             <img src="{{ url_for('static', filename='images/finance.jpg') }}">
-            <h3>Finance Analytics</h3>
-            <p>Smart financial systems and real-time analytics.</p>
+            <h3>Finance</h3>
         </div>
 
-        <div class="card">
+        <div class="section" onclick="openProject('entertainment')">
             <img src="{{ url_for('static', filename='images/entertainment.jpg') }}">
-            <h3>Entertainment Industry</h3>
-            <p>AI-powered virtual reality platforms.</p>
+            <h3>Entertainment</h3>
         </div>
 
-        <div class="card">
+        <div class="section" onclick="openProject('retail')">
             <img src="{{ url_for('static', filename='images/retail.jpg') }}">
-            <h3>Retail Business</h3>
-            <p>Smart retail solutions using AI and IoT.</p>
+            <h3>Retail</h3>
         </div>
-
     </div>
+
+    <!-- Popup Box -->
+    <div class="popup" id="popup">
+        <div class="popup-content">
+            <span class="close-btn" onclick="closePopup()">✖</span>
+            <h2 id="popup-title"></h2>
+            <ul id="project-list"></ul>
+        </div>
+    </div>
+
+    <script>
+        function openProject(type) {
+            let title = document.getElementById("popup-title");
+            let list = document.getElementById("project-list");
+
+            let projects = {
+                health: ["Hospital Management System", "AI Diagnosis Tool", "Patient Tracking App"],
+                finance: ["Banking Dashboard", "Stock Price Predictor", "Expense Tracker"],
+                entertainment: ["Movie Recommendation System", "Game Development Project", "AR/VR Experience"],
+                retail: ["Inventory Management", "POS System", "Customer Analytics"]
+            };
+
+            title.innerText = type.toUpperCase() + " PROJECTS";
+            list.innerHTML = "";
+
+            projects[type].forEach(project => {
+                let li = document.createElement("li");
+                li.innerText = project;
+                list.appendChild(li);
+            });
+
+            document.getElementById("popup").style.display = "flex";
+        }
+
+        function closePopup() {
+            document.getElementById("popup").style.display = "none";
+        }
+    </script>
 
 </body>
 
